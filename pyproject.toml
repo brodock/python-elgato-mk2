@@ -1,0 +1,106 @@
+[project]
+name = "elgato-mk2"
+version = "1.0.0a1"
+description = "Asynchronous Python client for the Elgato Key Light Air MK.2."
+authors = [{ name = "Gabriel Mazzetto" }]
+maintainers = [{ name = "Gabriel Mazzetto" }]
+license = "MIT"
+requires-python = ">=3.14.2"
+readme = "README.md"
+keywords = [
+  "api",
+  "async",
+  "client",
+  "elgato",
+  "home-assistant",
+  "key light air mk2",
+  "keylight",
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Framework :: AsyncIO",
+  "Intended Audience :: Developers",
+  "Natural Language :: English",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
+  "Programming Language :: Python :: 3",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+]
+license-files = ["LICENSE"]
+dependencies = [
+  "aiohttp>=3.9",
+  "mashumaro>=3.10",
+  "yarl>=1.6",
+]
+
+[project.urls]
+repository = "https://github.com/brodock/python-elgato-mk2"
+
+[dependency-groups]
+dev = [
+  "covdefaults>=2.3",
+  "pytest>=9",
+  "pytest-asyncio>=1.3",
+  "pytest-cov>=7",
+  "ruff>=0.15.11",
+  "ty>=0.0.31",
+]
+
+[tool.coverage.run]
+plugins = ["covdefaults"]
+source = ["elgato_mk2"]
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 95
+
+[tool.ty.environment]
+python-version = "3.14"
+
+[tool.pytest.ini_options]
+addopts = "--cov"
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+  "ANN401",  # Opinionated warning on disallowing dynamically typed expressions
+  "CPY001",  # Copyright notices are in LICENSE
+  "D203",    # Conflicts with other rules
+  "D213",    # Conflicts with other rules
+  "D417",    # False positives in some occasions
+  "PLR2004", # Just annoying, not really useful
+
+  # Conflicts with the Ruff formatter
+  "COM812",
+  "ISC001",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = [
+  "FBT001", # Boolean positional args are idiomatic in parametrized tests
+  "FBT002", # Boolean defaults are idiomatic in parametrized tests
+]
+
+[tool.ruff.lint.flake8-pytest-style]
+mark-parentheses = false
+fixture-parentheses = false
+
+[tool.ruff.lint.isort]
+known-first-party = ["elgato_mk2"]
+
+[tool.ruff.lint.flake8-type-checking]
+runtime-evaluated-base-classes = [
+  "mashumaro.DataClassDictMixin",
+]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 25
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
