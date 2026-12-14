@@ -176,6 +176,27 @@ except ElgatoError:
     ...
 ```
 
+## Development
+
+Install [uv](https://docs.astral.sh/uv/) and [Task](https://taskfile.dev/).
+The tests use a simulated WebSocket and need no physical light or client certificate.
+
+```bash
+task check
+```
+
+This installs locked dependencies, checks lint, formatting and types, runs
+pytest with a 95% coverage threshold, and builds the source distribution and
+wheel. Run `task --list` to see individual tasks.
+
+To reproduce the CI matrix locally, run:
+
+```bash
+UV_PYTHON=3.14.2 task sync test
+UV_PYTHON=3.14 task check
+UV_PYTHON=3.15 task sync test
+```
+
 ## Authors & contributors
 
 This package is a rewrite of [`python-elgato`][python-elgato] by
