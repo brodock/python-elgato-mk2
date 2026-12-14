@@ -1,0 +1,17 @@
+{
+  "powerOnBehavior": 1,
+  "powerOnBrightness": 20,
+  "powerOnTemperature": 230,
+  "switchOnDurationMs": 100,
+  "switchOffDurationMs": 300,
+  "colorChangeDurationMs": 100,
+  "ledIndicator": {
+    "wifi": { "brightness": 50, "color": "#0000FF" },
+    "favourite1": { "brightness": 100, "color": "#FFFFFF" },
+    "favourite2": { "brightness": 100, "color": "#FFFFFF" }
+  },
+  "favourites": [
+    { "on": 1, "brightness": 30, "temperature": 143 },
+    { "on": 1, "brightness": 30, "temperature": 344 }
+  ]
+}
