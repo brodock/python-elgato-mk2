@@ -1,0 +1,58 @@
+version: '3'
+
+includes:
+  local:
+    taskfile: ./Taskfile.local.yml
+    optional: true
+
+tasks:
+  sync:
+    desc: Install the locked dependencies
+    cmds:
+      - uv sync --locked
+
+  lint:
+    desc: Check code quality with Ruff
+    cmds:
+      - uv run --locked ruff check .
+
+  format:
+    desc: Check formatting without modifying files
+    cmds:
+      - uv run --locked ruff format --check .
+
+  types:
+    desc: Check types with ty
+    cmds:
+      - uv run --locked ty check
+
+  test:
+    desc: Run pytest with coverage
+    cmds:
+      - uv run --locked pytest
+
+  build:
+    desc: Build the source distribution and wheel
+    cmds:
+      - uv build
+
+  check:
+    desc: Run all CI checks for the selected Python version
+    cmds:
+      - task: sync
+      - task: lint
+      - task: format
+      - task: types
+      - task: test
+      - task: build
+
+  ci:publish:
+    desc: Check and publish to PyPI using OIDC
+    cmds:
+      - task: check
+      - |
+        set -eu
+        version=$(uv version --short)
+        unset UV_PUBLISH_TOKEN UV_PUBLISH_USERNAME UV_PUBLISH_PASSWORD
+        uv publish --trusted-publishing always \
+          "dist/elgato_mk2-${version}-py3-none-any.whl" "dist/elgato_mk2-${version}.tar.gz"

@@ -1,0 +1,26 @@
+{
+  "productName": "Elgato Key Light Air MK.2",
+  "hardwareBoardType": 214,
+  "hardwareRevision": "1.1",
+  "macAddress": "02:00:00:00:00:01",
+  "firmwareBuildNumber": 148,
+  "firmwareVersion": "1.1.8",
+  "serialNumber": "TEST0000000001",
+  "displayName": "",
+  "features": ["lights", "bt", "hid"],
+  "wifi-info": {
+    "ssid": "ExampleNetwork",
+    "frequencyMHz": 2400,
+    "rssi": -47
+  },
+  "power-info": {
+    "operationMode": 5,
+    "maximumBrightness": 100,
+    "maximumLumen": 2100,
+    "source": {
+      "usbStatus": 0,
+      "type": 1,
+      "pdo": { "voltage": 20000, "current": 3250 }
+    }
+  }
+}
