@@ -192,9 +192,7 @@ async def test_call_times_out(elgato: ElgatoMk2, responses: FakeWebSocket, monke
         await elgato.state()
 
 
-async def test_call_wraps_communication_error(
-    elgato: ElgatoMk2, responses: FakeWebSocket, monkeypatch: pytest.MonkeyPatch
-) -> None:
+async def test_call_wraps_communication_error(elgato: ElgatoMk2, responses: FakeWebSocket, monkeypatch: pytest.MonkeyPatch) -> None:
     """Test that a transport error while sending raises ElgatoConnectionError."""
 
     async def _raise(_data: str) -> None:

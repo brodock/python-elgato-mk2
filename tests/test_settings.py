@@ -44,9 +44,7 @@ async def test_power_on_behavior(elgato: ElgatoMk2, responses: FakeWebSocket) ->
         pytest.param({"temperature": 400}, "temperature", id="temperature-too-high"),
     ],
 )
-async def test_power_on_behavior_validates_input(
-    elgato: ElgatoMk2, responses: FakeWebSocket, kwargs: dict[str, Any], match: str
-) -> None:
+async def test_power_on_behavior_validates_input(elgato: ElgatoMk2, responses: FakeWebSocket, kwargs: dict[str, Any], match: str) -> None:
     """Test that out-of-range power-on values are rejected before any call."""
     with pytest.raises(ElgatoError, match=match):
         await elgato.power_on_behavior(**kwargs)

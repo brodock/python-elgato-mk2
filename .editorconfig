@@ -9,7 +9,9 @@ trim_trailing_whitespace = true
 indent_size = 2
 
 [*.md]
+max_line_length = 140
 trim_trailing_whitespace = false
 
 [*.py]
+max_line_length = 140
 indent_size = 4
