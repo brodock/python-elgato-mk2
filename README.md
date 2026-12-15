@@ -17,7 +17,7 @@ Strip), use [`elgato`][elgato] instead.
 Requires Python 3.14.2 or later, matching the minimum for Home Assistant Core 2026.12.2.
 
 ```bash
-python -m pip install "elgato-mk2==1.0.0a1"
+python -m pip install "elgato-mk2==1.0.0a2"
 ```
 
 ## Client certificate
@@ -207,12 +207,12 @@ UV_PYTHON=3.15 task sync test
 
 ## GitHub and PyPI releases
 
-Run `uv version 1.0.0a2` (substitute the next version) and commit both
+Run `uv version 1.0.0a3` (substitute the next version) and commit both
 `pyproject.toml` and `uv.lock` in a pull request. Update the installation example
 when the new version is available on PyPI.
 
 When the version increases on `main` and all CI checks pass, Actions tags
-the tested commit (for example, `v1.0.0a2`) and creates a GitHub release with
+the tested commit (for example, `v1.0.0a3`) and creates a GitHub release with
 generated notes, the wheel and the source archive. Alpha, beta and release
 candidate versions are marked as prereleases. After the GitHub release succeeds,
 a separate job uploads those same files to PyPI, including prereleases.

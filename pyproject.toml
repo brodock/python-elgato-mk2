@@ -1,6 +1,6 @@
 [project]
 name = "elgato-mk2"
-version = "1.0.0a1"
+version = "1.0.0a2"
 description = "Asynchronous Python client for the Elgato Key Light Air MK.2."
 authors = [{ name = "Gabriel Mazzetto" }]
 maintainers = [{ name = "Gabriel Mazzetto" }]
