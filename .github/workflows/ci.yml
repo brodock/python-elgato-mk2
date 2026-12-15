@@ -33,11 +33,12 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - uses: go-task/setup-task@70f2430ad412f838533de8c0515c749ffb2b8bd3 # v1.1.0
-      - run: task check
+      - name: Run checks and inspect distribution contents
+        run: task check
         if: matrix.python == '3.14'
       - run: task sync test
         if: matrix.python != '3.14'
-      - name: Check release version and distributions
+      - name: Check release version
         id: version
         if: matrix.python == '3.14'
         env:
@@ -55,10 +56,6 @@ jobs:
           version = Version(raw)
           if raw != str(version) or version.local or version.is_devrelease:
               raise SystemExit("Use a canonical public release version, e.g. 1.0.0a1 or 1.0.0")
-          for suffix in ("-py3-none-any.whl", ".tar.gz"):
-              path = Path(f"dist/elgato_mk2-{version}{suffix}")
-              if not path.is_file():
-                  raise SystemExit(f"Missing distribution: {path}")
 
           if before := os.environ["BEFORE"]:
               data = subprocess.check_output(["git", "show", f"{before}:pyproject.toml"])
@@ -78,8 +75,8 @@ jobs:
         with:
           name: distributions
           path: |
-            dist/*.whl
-            dist/*.tar.gz
+            dist/elgato_mk2-${{ steps.version.outputs.version }}-py3-none-any.whl
+            dist/elgato_mk2-${{ steps.version.outputs.version }}.tar.gz
           if-no-files-found: error
 
   release:
