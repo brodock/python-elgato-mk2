@@ -197,7 +197,7 @@ UV_PYTHON=3.14 task check
 UV_PYTHON=3.15 task sync test
 ```
 
-## GitHub releases
+## GitHub and PyPI releases
 
 Run `uv version 1.0.0a2` (substitute the next version) and commit both
 `pyproject.toml` and `uv.lock` in a pull request. Update the installation example
@@ -206,10 +206,17 @@ when the new version is available on PyPI.
 When the version increases on `main` and all CI checks pass, Actions tags
 the tested commit (for example, `v1.0.0a2`) and creates a GitHub release with
 generated notes, the wheel and the source archive. Alpha, beta and release
-candidate versions are marked as prereleases. PyPI publishing is separate.
+candidate versions are marked as prereleases. After the GitHub release succeeds,
+a separate job uploads those same files to PyPI, including prereleases.
+
+[PyPI Trusted Publishing](https://docs.pypi.org/trusted-publishers/) authorizes
+the GitHub repository `brodock/python-elgato-mk2`, workflow `ci.yml` and
+environment `pypi`. The environment allows deployments from `main` only.
+No PyPI token is required. If only the PyPI upload fails, rerun the failed
+job in the original workflow run to reuse the release artifacts.
 
 For the first release of an existing version, open **Actions → CI → Run workflow**,
-select `main` and check **Create a GitHub release for the current version on main**.
+select `main` and check **Release the current version on GitHub and PyPI**.
 For a failed release, rerun the original job. It can reuse a tag on the same
 commit and will never move a tag. If an upload left a draft, inspect it before
 retrying.
