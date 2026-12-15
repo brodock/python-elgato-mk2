@@ -1,6 +1,6 @@
 [project]
 name = "elgato-mk2"
-version = "1.0.0a2"
+version = "1.0.0"
 description = "Asynchronous Python client for the Elgato Key Light Air MK.2."
 authors = [{ name = "Gabriel Mazzetto" }]
 maintainers = [{ name = "Gabriel Mazzetto" }]
@@ -17,7 +17,7 @@ keywords = [
   "keylight",
 ]
 classifiers = [
-  "Development Status :: 3 - Alpha",
+  "Development Status :: 5 - Production/Stable",
   "Framework :: AsyncIO",
   "Intended Audience :: Developers",
   "Natural Language :: English",

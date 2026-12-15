@@ -13,7 +13,7 @@ For the other Elgato lights (Key Light, Key Light Air, Key Light Mini, Light Str
 Use Python 3.14.2 or later in a virtual environment.
 
 ```bash
-python -m pip install "elgato-mk2==1.0.0a2"
+python -m pip install "elgato-mk2==1.0.0"
 ```
 
 ## Client certificate and private key
@@ -255,10 +255,10 @@ UV_PROJECT_ENVIRONMENT="$matrix_dir/next" UV_PYTHON=3.15 task sync test
 
 ## GitHub and PyPI releases
 
-Run `uv version 1.0.0a3` (substitute the next version) and commit both `pyproject.toml` and `uv.lock` in a pull request. Update the
+Run `uv version 1.0.1` (substitute the next version) and commit both `pyproject.toml` and `uv.lock` in a pull request. Update the
 installation example when the new version is available on PyPI.
 
-When the version increases on `main` and all CI checks pass, Actions tags the tested commit (for example, `v1.0.0a3`) and creates a GitHub
+When the version increases on `main` and all CI checks pass, Actions tags the tested commit (for example, `v1.0.1`) and creates a GitHub
 release with generated notes, the wheel and the source archive. Alpha, beta and release candidate versions are marked as prereleases. After
 the GitHub release succeeds, a separate job uploads those same files to PyPI, including prereleases.
 
