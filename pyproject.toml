@@ -102,6 +102,22 @@ runtime-evaluated-base-classes = [
 [tool.ruff.lint.mccabe]
 max-complexity = 25
 
+[tool.hatch.build.targets.sdist]
+include = [
+  "/src/elgato_mk2/**/*.py",
+  "/src/elgato_mk2/py.typed",
+  "/tests/**/*.py",
+  "/tests/fixtures/*.json",
+  "/examples/**/*.py",
+  "/LICENSE",
+  "/README.md",
+  "/pyproject.toml",
+  "/uv.lock",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/elgato_mk2"]
+
 [build-system]
 requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"

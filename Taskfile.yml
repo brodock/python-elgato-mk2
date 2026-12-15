@@ -36,6 +36,12 @@ tasks:
     cmds:
       - uv build
 
+  inspect:
+    desc: Build, list and verify the current wheel and source archive
+    cmds:
+      - task: build
+      - uv run --locked python scripts/inspect_dist.py
+
   check:
     desc: Run all CI checks for the selected Python version
     cmds:
@@ -44,4 +50,4 @@ tasks:
       - task: format
       - task: types
       - task: test
-      - task: build
+      - task: inspect

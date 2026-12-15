@@ -186,8 +186,16 @@ task check
 ```
 
 This installs locked dependencies, checks lint, formatting and types, runs
-pytest with a 95% coverage threshold, and builds the source distribution and
-wheel. Run `task --list` to see individual tasks.
+pytest with a 95% coverage threshold, and runs `task inspect`.
+
+Run `task inspect` on its own to build and list the current wheel and source
+archive. CI fails before upload if either archive contains unexpected files
+or omits required files. The wheel contains the library, typing marker, license
+and package metadata. The source archive also includes tests, JSON fixtures,
+Python examples, the README, build configuration and Hatchling’s automatic
+`.gitignore` entry. CI verifies that the source archive contains an exact copy
+of `uv.lock` and that the wheel excludes it. Run `uv sync --locked` from the
+unpacked source archive to reproduce the project's development dependencies.
 
 To reproduce the CI matrix locally, run:
 
